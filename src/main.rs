@@ -1,14 +1,23 @@
+//输出第n个斐波那契数
+use std::io;
+
+fn fib(n: u64) -> u128 {
+    let mut a: u128 = 0;
+    let mut b: u128 = 1;
+
+    for _ in 0..n -1{
+        let next = a + b;
+        a = b;
+        b = next;
+    }
+
+    a
+}
+
 fn main() {
-    let mut counter = 0;
+    let mut input = String::new();
+    io::stdin().read_line(&mut input).unwrap();
 
-    let result = loop {
-        counter += 1;
-        println!("这是第 {counter} 次循环");
-
-        if counter == 10 {
-            break counter * 2;
-        }
-    };
-
-    println!("The result is {result}");
+    let n: u64 = input.trim().parse().unwrap();
+    println!("{}", fib(n));
 }
